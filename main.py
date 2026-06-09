@@ -1,19 +1,18 @@
-# main.py
-
-# Import functions from task_manager.task_utils package
 from task_utils import (
     add_task,
-    mark_task_complete,
+    calculate_progress,
+    mark_task_as_complete,
+    tasks,
     view_pending_tasks,
-    view_progress,
 )
-from validation import validate_choice, validate_task_title
+from validation import (
+    validate_due_date,
+    validate_task_description,
+    validate_task_title,
+)
 
 
 def main():
-
-    tasks = []
-
     while True:
         print("\nTask Management System")
         print("1. Add Task")
@@ -26,33 +25,41 @@ def main():
 
         if choice == "1":
             title = input("Enter task title: ")
+            if not validate_task_title(title):
+                print("Invalid title.")
+                continue
 
-            if validate_task_title(title):
-                add_task(tasks, title)
+            description = input("Enter task description: ")
+            if not validate_task_description(description):
+                print("Invalid description.")
+                continue
+
+            due_date = input("Enter due date (YYYY-MM-DD): ")
+            if not validate_due_date(due_date):
+                print("Invalid date format.")
+                continue
+
+            add_task(title, description, due_date)
 
         elif choice == "2":
-
-            view_pending_tasks(tasks)
-
-            pending_tasks = [t for t in tasks if not t["complete"]]
-            if len(pending_tasks) > 0:
-                task_input = input("Enter task number to mark as complete: ")
-
-                if task_input.isdigit():
-                    mark_task_complete(tasks, int(task_input))
+            view_pending_tasks()
+            pending_exists = [t for t in tasks if not t["complete"]]
+            if len(pending_exists) > 0:
+                idx_input = input("Enter task number to mark as complete: ")
+                if idx_input.isdigit():
+                    mark_task_as_complete(int(idx_input))
                 else:
                     print("Error: Please enter a valid number.")
 
         elif choice == "3":
-            view_pending_tasks(tasks)
+            view_pending_tasks()
 
         elif choice == "4":
-            view_progress(tasks)
+            calculate_progress()
 
         elif choice == "5":
             print("Exiting the program...")
             break
-
         else:
             print("Invalid choice. Please try again.")
 
