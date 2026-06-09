@@ -1,14 +1,24 @@
-
 from datetime import datetime
+
+
 def validate_task_title(title):
 
+    if len(title.strip()) == 0:
+        return False
+    return True
 
-None
+
 def validate_task_description(description):
+    if len(description.strip()) == 0:
+        return False
+    return True
 
 
-None
 def validate_due_date(due_date):
-
-
-None
+    if len(due_date.strip()) == 0:
+        return False
+    try:
+        datetime.strptime(due_date.strip(), "%Y-%m-%d")
+        return True
+    except ValueError:
+        return False
