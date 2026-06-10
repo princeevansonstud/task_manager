@@ -1,5 +1,5 @@
 from datetime import datetime
-from validation import validate_task_title
+from task_manager.validation import validate_task_title
 
 
 tasks = []
