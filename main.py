@@ -5,11 +5,6 @@ from task_manager.task_utils import (
     tasks,
     view_pending_tasks,
 )
-from task_manager.validation import (
-    validate_due_date,
-    validate_task_description,
-    validate_task_title,
-)
 
 
 def main():
@@ -25,25 +20,14 @@ def main():
 
         if choice == "1":
             title = input("Enter task title: ")
-            if not validate_task_title(title):
-                print("Invalid title.")
-                continue
-
             description = input("Enter task description: ")
-            if not validate_task_description(description):
-                print("Invalid description.")
-                continue
-
             due_date = input("Enter due date (YYYY-MM-DD): ")
-            if not validate_due_date(due_date):
-                print("Invalid date format.")
-                continue
 
             add_task(title, description, due_date)
 
         elif choice == "2":
             view_pending_tasks()
-            pending_exists = [t for t in tasks if not t["complete"]]
+            pending_exists = [t for t in tasks if not t["completed"]]
             if len(pending_exists) > 0:
                 idx_input = input("Enter task number to mark as complete: ")
                 if idx_input.isdigit():
